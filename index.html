@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cooperativa de Trabajo Grupo Azul Ltda. | Cuidado de Adultos Mayores en Santa Fe</title>
+  <meta name="description" content="Cooperativa de Trabajo Grupo Azul Ltda. Cuidado de adultos mayores en el hogar, acompañamiento temporal, salud integral y cuidadores capacitados en Santa Fe, Argentina.">
+  <link rel="icon" type="image/png" href="assets/logo-emblem.png">
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            coop: {
+              primary: '#12385b',
+              dark: '#0c263e',
+              soft: '#edf4fa',
+              accent: '#2e6653',
+              warm: '#b86228'
+            },
+            warm: {
+              50: '#faf9f5',
+              100: '#f4f2eb',
+              200: '#e8e5dc',
+              300: '#d7d2c3',
+              800: '#3c454e',
+              900: '#232d36'
+            }
+          },
+          fontFamily: {
+            serif: ['Lora', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-[#faf9f5] text-warm-900 font-sans antialiased selection:bg-blue-100 selection:text-coop-dark">
+
+  <!-- Delicada línea institucional de cooperativismo -->
+  <div class="coop-line w-full"></div>
+
+  <!-- Barra superior institucional -->
+  <header class="bg-[#12385b] text-slate-200 text-xs py-2.5 px-4 hidden sm:block border-b border-[#0c263e]">
+    <div class="max-w-6xl mx-auto flex justify-between items-center">
+      <div class="flex items-center gap-6">
+        <span class="flex items-center gap-2">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5 text-sky-300"></i>
+          <span>Amenabar 3427, Santa Fe, Argentina</span>
+        </span>
+        <a href="mailto:grupoazul.ucd@gmail.com" class="flex items-center gap-2 hover:text-white transition-colors">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-sky-300"></i>
+          <span>grupoazul.ucd@gmail.com</span>
+        </a>
+      </div>
+      <div class="flex items-center gap-6">
+        <span class="text-sky-200">Guardias de cuidado y coordinación permanente</span>
+        <a href="tel:03425237007" class="font-semibold text-white hover:text-sky-200 transition-colors flex items-center gap-1.5">
+          <i data-lucide="phone" class="w-3.5 h-3.5 text-sky-300"></i>
+          <span>0342 523-7007</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navegación Principal -->
+  <nav id="main-navbar" class="site-nav sticky top-0 z-40 transition-all duration-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex justify-between items-center h-20">
+        
+        <!-- Logotipo y Nombre -->
+        <a href="#inicio" class="flex items-center gap-3.5">
+          <img src="assets/logo-emblem.png" alt="Grupo Azul Cooperativa" class="h-12 w-auto object-contain">
+          <div class="border-l border-warm-200 pl-3">
+            <span class="text-[11px] uppercase tracking-wider text-coop-warm font-semibold block leading-tight">Cooperativa de Trabajo</span>
+            <span class="text-lg font-serif font-bold text-coop-dark tracking-tight block">GRUPO AZUL LTDA.</span>
+          </div>
+        </a>
+
+        <!-- Enlaces de navegación -->
+        <div class="hidden md:flex items-center gap-7 text-sm font-medium text-warm-800">
+          <a href="#inicio" class="hover:text-coop-primary transition-colors">Inicio</a>
+          <a href="#quienes-somos" class="hover:text-coop-primary transition-colors">Quiénes Somos</a>
+          <a href="#pilares" class="hover:text-coop-primary transition-colors">Pilares</a>
+          <a href="#servicios" class="hover:text-coop-primary transition-colors">Servicios</a>
+          <a href="#preguntas" class="hover:text-coop-primary transition-colors">Preguntas</a>
+          <a href="#contacto" class="hover:text-coop-primary transition-colors">Contacto</a>
+        </div>
+
+        <!-- Botón llamada a la acción -->
+        <div class="hidden sm:flex items-center gap-3">
+          <a href="#contacto" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg text-xs font-semibold uppercase tracking-wider text-white bg-coop-primary hover:bg-coop-dark transition-colors shadow-sm">
+            <span>Solicitar Asesoramiento</span>
+          </a>
+        </div>
+
+        <!-- Botón menú móvil -->
+        <div class="flex md:hidden">
+          <button id="mobile-menu-btn" type="button" aria-expanded="false" aria-label="Abrir menú" class="p-2 rounded-md text-warm-800 hover:bg-warm-100">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Menú desplegable para móviles -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-warm-200 px-6 py-4 space-y-3">
+      <a href="#inicio" class="mobile-nav-link block py-2 text-sm font-medium text-warm-900">Inicio</a>
+      <a href="#quienes-somos" class="mobile-nav-link block py-2 text-sm font-medium text-warm-900">Quiénes Somos</a>
+      <a href="#pilares" class="mobile-nav-link block py-2 text-sm font-medium text-warm-900">Nuestros Pilares</a>
+      <a href="#servicios" class="mobile-nav-link block py-2 text-sm font-medium text-warm-900">Servicios</a>
+      <a href="#preguntas" class="mobile-nav-link block py-2 text-sm font-medium text-warm-900">Preguntas Frecuentes</a>
+      <a href="#contacto" class="mobile-nav-link block py-2 text-sm font-medium text-warm-900">Contacto</a>
+      <div class="pt-3 border-t border-warm-200 space-y-2">
+        <a href="tel:03425237007" class="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-bold uppercase rounded-lg bg-warm-100 text-coop-dark">
+          <i data-lucide="phone" class="w-4 h-4"></i>
+          0342 523-7007
+        </a>
+        <a href="#contacto" class="mobile-nav-link flex items-center justify-center gap-2 w-full py-2.5 text-xs font-bold uppercase rounded-lg bg-coop-primary text-white">
+          Solicitar Cuidador
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== SECCIÓN 1: INICIO (HERO) ==================== -->
+  <section id="inicio" class="py-12 sm:py-16 md:py-20 border-b border-warm-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        
+        <!-- Texto principal del Hero -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <div class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-coop-primary bg-coop-soft px-3 py-1 rounded-md border border-sky-100">
+            <span>Cooperativa de Cuidados del Adulto Mayor</span>
+          </div>
+
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-coop-dark leading-tight">
+            El cuidado respetuoso y la calidez humana que tu ser querido necesita en su hogar.
+          </h1>
+
+          <p class="text-base sm:text-lg text-warm-800 leading-relaxed max-w-xl">
+            En <strong>Grupo Azul</strong> creemos en la dignidad, la salud integral y el acompañamiento afectivo. Somos una cooperativa de trabajo integrada por cuidadores calificados que asumen cada historia de vida con vocación, respeto y compromiso cotidiano en Santa Fe.
+          </p>
+
+          <!-- Acciones directas -->
+          <div class="flex flex-col sm:flex-row gap-3 pt-2">
+            <a href="#contacto" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-white bg-coop-primary hover:bg-coop-dark transition-colors shadow-sm">
+              <span>Solicitar un Cuidador</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+
+            <a href="https://wa.me/5493425237007?text=Hola%20Cooperativa%20Grupo%20Azul,%20me%20gustar%C3%ADa%20hacer%20una%20consulta%20sobre%20el%20cuidado%20de%20un%20familiar." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-sm font-semibold text-warm-800 bg-[#faf9f5] hover:bg-warm-100 border border-warm-200 transition-colors">
+              <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+              <span>Consultar por WhatsApp</span>
+            </a>
+          </div>
+
+          <!-- Puntos institucionales claros -->
+          <div class="pt-6 border-t border-warm-200 grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-warm-800">
+            <div class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+              <span><strong>Cuidadores capacitados</strong> y evaluados rigurosamente.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+              <span><strong>Turnos a medida:</strong> diurnos, nocturnos o 24 horas.</span>
+            </div>
+            <div class="flex items-start gap-2">
+              <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+              <span><strong>Respaldo cooperativo:</strong> guardias y relevos garantizados.</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Imagen Real y Humana (Foto provista por el usuario) -->
+        <div class="lg:col-span-5">
+          <div class="relative">
+            
+            <!-- Marco fotográfico de la imagen provista -->
+            <div class="photo-frame aspect-[4/5] bg-warm-100">
+              <img src="assets/caregiver-cropped.jpg" alt="Cuidadora de Grupo Azul acompañando con afecto y lectura a un adulto mayor" class="w-full h-full object-cover">
+            </div>
+
+            <!-- Ficha informativa al pie de foto -->
+            <div class="mt-4 p-4 rounded-xl bg-[#faf9f5] border border-warm-200 flex items-center justify-between text-xs">
+              <div>
+                <span class="font-bold text-coop-dark block">Atención en el hogar en Santa Fe</span>
+                <span class="text-warm-800">Acompañamiento, higiene, estimulación y afecto</span>
+              </div>
+              <a href="tel:03425237007" class="font-bold text-coop-primary hover:underline flex items-center gap-1">
+                <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                0342 523-7007
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 2: QUIÉNES SOMOS ==================== -->
+  <section id="quienes-somos" class="py-16 md:py-20 border-b border-warm-200 bg-[#faf9f5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-coop-warm block mb-2">Nuestra Identidad</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-coop-dark">
+          Una cooperativa de trabajo nacida para cuidar con dignidad y empatía.
+        </h2>
+        <p class="text-base text-warm-800 mt-3 leading-relaxed">
+          En la <strong>Cooperativa de Trabajo Grupo Azul Ltda.</strong> comprendemos que confiar el cuidado de un padre, una madre o un abuelo es una de las decisiones más delicadas para cualquier familia. Por eso, no funcionamos como una agencia intermediaria impersonal: somos una comunidad de trabajadores asociados con vocación de servicio.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Foto complementaria de apoyo humano -->
+        <div class="lg:col-span-5 order-2 lg:order-1">
+          <div class="photo-frame aspect-[4/3] bg-warm-200">
+            <img src="assets/senior-album.jpg" alt="Acompañamiento sereno, diálogo y momentos compartidos con adultos mayores" class="w-full h-full object-cover">
+          </div>
+          <p class="text-xs text-warm-800 mt-2.5 text-center italic">
+            La serenidad, el diálogo y el respeto a la autonomía son el corazón de nuestro trabajo diario.
+          </p>
+        </div>
+
+        <!-- Explicación del modelo cooperativo -->
+        <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+          
+          <h3 class="text-xl sm:text-2xl font-serif font-bold text-coop-dark">
+            ¿Qué significa para tu familia que seamos una cooperativa?
+          </h3>
+
+          <div class="space-y-4 text-sm text-warm-800 leading-relaxed">
+            <div class="p-4 rounded-xl bg-white border border-warm-200">
+              <h4 class="font-bold text-coop-dark text-base mb-1">Cuidadores comprometidos y respaldados</h4>
+              <p>
+                Cada uno de nuestros cuidadores forma parte activa de la cooperativa. Esto se traduce en estabilidad laboral, condiciones justas y, sobre todo, una motivación real por brindar un cuidado amoroso y sostenido en el tiempo.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white border border-warm-200">
+              <h4 class="font-bold text-coop-dark text-base mb-1">Continuidad y guardias garantizadas</h4>
+              <p>
+                Si un cuidador sufre un imprevisto de salud o fuerza mayor, la cooperativa dispone de un equipo organizado que realiza el relevo de inmediato. Tu familiar nunca queda desatendido.
+              </p>
+            </div>
+
+            <div class="p-4 rounded-xl bg-white border border-warm-200">
+              <h4 class="font-bold text-coop-dark text-base mb-1">Supervisión y comunicación fluida</h4>
+              <p>
+                Mantenemos un diálogo constante con la familia, registrando rutinas diarias, horarios de medicación y observaciones relevantes para la tranquilidad de todos.
+              </p>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 3: NUESTROS PILARES ==================== -->
+  <section id="pilares" class="py-16 md:py-20 border-b border-warm-200 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs font-semibold uppercase tracking-wider text-coop-primary block mb-2">Fundamentos de Nuestra Labor</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-coop-dark">
+          Los Pilares en los que Creemos
+        </h2>
+        <div class="w-12 h-0.5 bg-coop-primary mx-auto my-3"></div>
+        <p class="text-sm sm:text-base text-warm-800">
+          En Grupo Azul fundamentamos cada atención en dos convicciones centrales:
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- PILAR 1: La Salud Integral -->
+        <div class="clean-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-coop-primary bg-coop-soft px-3 py-1 rounded">
+                Pilar 01
+              </span>
+              <i data-lucide="heart" class="w-6 h-6 text-coop-warm"></i>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-serif font-bold text-coop-dark mb-3">
+              La Salud Integral
+            </h3>
+
+            <p class="text-sm text-warm-800 leading-relaxed mb-5">
+              Cuidar al adulto mayor va mucho más allá de atender una afección médica: implica acompañar su vida entera, preservando su bienestar físico, mental y emocional.
+            </p>
+
+            <!-- Foto de detalle humano -->
+            <div class="mb-5 rounded-lg overflow-hidden border border-warm-200 aspect-[16/9]">
+              <img src="assets/caregiver-hands.jpg" alt="Cuidado con respeto y afecto" class="w-full h-full object-cover">
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-warm-800">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+                <span><strong>Bienestar Físico:</strong> Higiene y confort, movilización segura para evitar escaras o caídas, y administración precisa de la medicación prescrita.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+                <span><strong>Estimulación Cognitiva:</strong> Ejercicios de memoria, lectura de libros o periódicos y juegos adaptados para ejercitar la mente.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+                <span><strong>Dimensión Afectiva:</strong> La soledad es una de las mayores dificultades en la vejez; por eso priorizamos la escucha activa, el buen trato y la compañía genuina.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-warm-200 text-xs font-semibold text-coop-primary">
+            Enfoque holístico para un envejecimiento activo y digno
+          </div>
+        </div>
+
+        <!-- PILAR 2: Capacitamos a Cuidadores -->
+        <div class="clean-card p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-bold uppercase tracking-wider text-coop-accent bg-emerald-50 px-3 py-1 rounded">
+                Pilar 02
+              </span>
+              <i data-lucide="graduation-cap" class="w-6 h-6 text-coop-accent"></i>
+            </div>
+
+            <h3 class="text-xl sm:text-2xl font-serif font-bold text-coop-dark mb-3">
+              Capacitamos a Cuidadores
+            </h3>
+
+            <p class="text-sm text-warm-800 leading-relaxed mb-5">
+              La calidez humana debe estar siempre respaldada por conocimientos técnicos sólidos y actualización constante en gerontología y buenas prácticas de cuidado.
+            </p>
+
+            <div class="mb-5 p-4 rounded-lg bg-warm-100 border border-warm-200">
+              <p class="text-xs text-warm-800 italic leading-relaxed">
+                "Nuestros cuidadores asisten a talleres y jornadas de formación continua para responder con solvencia y serenidad ante cada necesidad del adulto mayor."
+              </p>
+            </div>
+
+            <ul class="space-y-3 text-xs sm:text-sm text-warm-800">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+                <span><strong>Formación Geriátrica:</strong> Conocimientos sobre patologías frecuentes (demencias, Alzheimer, Parkinson, secuelas de ACV o movilidad reducida).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+                <span><strong>Primeros Auxilios y Bioseguridad:</strong> Protocolos de actuación rápida ante emergencias, signos vitales y cuidados sanitarios adecuados.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-coop-accent mt-0.5 flex-shrink-0"></i>
+                <span><strong>Habilidades de Relación Humana:</strong> Manejo de la paciencia, empatía con las emociones del paciente y comunicación fluida con los familiares.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-warm-200 text-xs font-semibold text-coop-accent">
+            Profesionalismo, idoneidad y respaldo institucional
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 4: SERVICIOS ==================== -->
+  <section id="servicios" class="py-16 md:py-20 border-b border-warm-200 bg-[#faf9f5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-coop-warm block mb-2">Modalidades de Cuidado</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-coop-dark">
+          Servicios Diseñados según las Necesidades de Cada Hogar
+        </h2>
+        <p class="text-sm sm:text-base text-warm-800 mt-2">
+          Adaptamos el esquema de atención según la situación física y los horarios de la familia en Santa Fe y localidades cercanas.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- SERVICIO 1: Cuidados en el Hogar -->
+        <div class="clean-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-coop-soft text-coop-primary flex items-center justify-center mb-4">
+              <i data-lucide="home" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-serif font-bold text-coop-dark mb-2">
+              Servicio de Cuidados en el Hogar
+            </h3>
+            <p class="text-xs sm:text-sm text-warm-800 leading-relaxed mb-4">
+              Atención y asistencia personalizada en el domicilio del adulto mayor, para que permanezca en su entorno conocido sin alterar sus rutinas.
+            </p>
+            <ul class="space-y-2 text-xs text-warm-800">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Turnos de 4, 8, 12 o 24 horas continuas</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Higiene, confort y preparación de comidas</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Suministro riguroso de medicación recetada</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Prevención de caídas y movilidad asistida</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 mt-6 border-t border-warm-200">
+            <a href="#contacto" class="text-xs font-semibold text-coop-primary hover:underline flex items-center justify-between">
+              <span>Consultar este servicio</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- SERVICIO 2: Cuidador temporal de casas -->
+        <div class="clean-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-amber-50 text-coop-warm flex items-center justify-center mb-4">
+              <i data-lucide="calendar" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-serif font-bold text-coop-dark mb-2">
+              Cuidador Temporal de Casas y Estadías
+            </h3>
+            <p class="text-xs sm:text-sm text-warm-800 leading-relaxed mb-4">
+              Solución transitoria pensada para momentos específicos en que la familia necesita apoyo temporario con total tranquilidad.
+            </p>
+            <ul class="space-y-2 text-xs text-warm-800">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Cuidado durante vacaciones o viajes familiares</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Cuidado y custodia de la vivienda y rutinas</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Acompañamiento en internaciones hospitalarias</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Reemplazos temporales de cuidadores particulares</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 mt-6 border-t border-warm-200">
+            <a href="#contacto" class="text-xs font-semibold text-coop-warm hover:underline flex items-center justify-between">
+              <span>Coordinar reemplazo o estadía</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- SERVICIO 3: Salud y Bienestar -->
+        <div class="clean-card p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-lg bg-emerald-50 text-coop-accent flex items-center justify-center mb-4">
+              <i data-lucide="sun" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-serif font-bold text-coop-dark mb-2">
+              Salud, Bienestar y Socialización
+            </h3>
+            <p class="text-xs sm:text-sm text-warm-800 leading-relaxed mb-4">
+              Actividades orientadas a enriquecer la jornada, mantener activo el cuerpo y acompañar los intereses personales del mayor.
+            </p>
+            <ul class="space-y-2 text-xs text-warm-800">
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Paseos y salidas seguras al aire libre</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Acompañamiento a consultas médicas o trámites</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Talleres de estimulación de la memoria</span>
+              </li>
+              <li class="flex items-center gap-2">
+                <i data-lucide="check" class="w-3.5 h-3.5 text-coop-accent"></i>
+                <span>Lectura compartida, música y diálogo afectivo</span>
+              </li>
+            </ul>
+          </div>
+          <div class="pt-4 mt-6 border-t border-warm-200">
+            <a href="#contacto" class="text-xs font-semibold text-coop-accent hover:underline flex items-center justify-between">
+              <span>Consultar actividades</span>
+              <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 5: PREGUNTAS FRECUENTES ==================== -->
+  <section id="preguntas" class="py-16 md:py-20 border-b border-warm-200 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6">
+      
+      <div class="text-center mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-coop-primary block mb-1">Dudas Habituales</span>
+        <h2 class="text-2xl sm:text-3xl font-serif font-bold text-coop-dark">
+          Preguntas Frecuentes de las Familias
+        </h2>
+      </div>
+
+      <div class="space-y-3">
+        
+        <details class="group p-4 sm:p-5 rounded-xl border border-warm-200 bg-[#faf9f5]">
+          <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-coop-dark text-sm sm:text-base">
+            <span>¿Cómo se realiza la selección del cuidador para mi familiar?</span>
+            <i data-lucide="chevron-down" class="chevron w-4 h-4 text-warm-800 transition-transform"></i>
+          </summary>
+          <div class="pt-3 text-xs sm:text-sm text-warm-800 leading-relaxed border-t border-warm-200 mt-3">
+            Realizamos una entrevista previa (telefónica o presencial) para evaluar la situación particular: grado de autonomía, rutinas, requerimientos médicos y afinidad de personalidad. A partir de esa evaluación, asignamos al cuidador o equipo de cuidadores idóneo.
+          </div>
+        </details>
+
+        <details class="group p-4 sm:p-5 rounded-xl border border-warm-200 bg-[#faf9f5]">
+          <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-coop-dark text-sm sm:text-base">
+            <span>¿Qué ocurre si un cuidador tiene un imprevisto o se enferma?</span>
+            <i data-lucide="chevron-down" class="chevron w-4 h-4 text-warm-800 transition-transform"></i>
+          </summary>
+          <div class="pt-3 text-xs sm:text-sm text-warm-800 leading-relaxed border-t border-warm-200 mt-3">
+            Al tratarse de una cooperativa de trabajo, contamos con guardias activas y un equipo coordinado. Ante cualquier eventualidad, un compañero capacitado cubre el turno sin interrupciones ni sorpresas para la familia.
+          </div>
+        </details>
+
+        <details class="group p-4 sm:p-5 rounded-xl border border-warm-200 bg-[#faf9f5]">
+          <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-coop-dark text-sm sm:text-base">
+            <span>¿En qué zonas de Santa Fe brindan servicio?</span>
+            <i data-lucide="chevron-down" class="chevron w-4 h-4 text-warm-800 transition-transform"></i>
+          </summary>
+          <div class="pt-3 text-xs sm:text-sm text-warm-800 leading-relaxed border-t border-warm-200 mt-3">
+            Nuestra sede se encuentra en Amenabar 3427, ciudad de Santa Fe. Cubrimos todos los barrios de la ciudad y zonas aledañas (Santo Tomé, Rincón, etc., a coordinar).
+          </div>
+        </details>
+
+        <details class="group p-4 sm:p-5 rounded-xl border border-warm-200 bg-[#faf9f5]">
+          <summary class="flex justify-between items-center cursor-pointer list-none font-bold text-coop-dark text-sm sm:text-base">
+            <span>¿Cómo se coordinan los horarios y pagos?</span>
+            <i data-lucide="chevron-down" class="chevron w-4 h-4 text-warm-800 transition-transform"></i>
+          </summary>
+          <div class="pt-3 text-xs sm:text-sm text-warm-800 leading-relaxed border-t border-warm-200 mt-3">
+            El servicio se formaliza a través de un acuerdo transparente de prestación cooperativa. Brindamos comprobantes oficiales, con planes quincenales o mensuales adaptados a la cantidad de horas requeridas.
+          </div>
+        </details>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== SECCIÓN 6: FORMULARIO DE CONTACTO ==================== -->
+  <section id="contacto" class="py-16 md:py-20 bg-[#faf9f5]">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-coop-warm block mb-2">Comunícate con Nosotros</span>
+        <h2 class="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-coop-dark">
+          Estamos a tu Disposición para Orientarte
+        </h2>
+        <p class="text-sm sm:text-base text-warm-800 mt-2">
+          Completa el siguiente formulario y un coordinador de la cooperativa se comunicará en el día para brindarte asesoramiento sin compromiso.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        
+        <!-- Formulario -->
+        <div class="lg:col-span-7 bg-white p-6 sm:p-8 rounded-2xl border border-warm-200 shadow-sm">
+          
+          <h3 class="text-lg font-serif font-bold text-coop-dark mb-1">
+            Formulario de Consulta
+          </h3>
+          <p class="text-xs text-warm-800 mb-6">
+            Los campos marcados con (*) son indispensables para responderte adecuadamente.
+          </p>
+
+          <!-- Alerta de éxito -->
+          <div id="form-success-alert" class="hidden mb-6 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm">
+            <div class="flex items-start gap-3">
+              <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5"></i>
+              <div>
+                <strong class="block text-emerald-950 font-bold mb-1">¡Gracias por tu mensaje!</strong>
+                <span>Hemos recibido tu consulta en la Cooperativa Grupo Azul. Te responderemos a la mayor brevedad.</span>
+                <div class="mt-3">
+                  <a id="send-whatsapp-btn" href="#" target="_blank" class="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-700 text-white rounded font-medium text-xs hover:bg-emerald-800">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                    Enviar también copia por WhatsApp
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="space-y-4">
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="nombre" class="block text-xs font-semibold text-warm-900 mb-1">
+                  Nombre y Apellido *
+                </label>
+                <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre" class="w-full px-3.5 py-2.5 text-sm bg-white border border-warm-200 rounded-lg transition-colors">
+              </div>
+
+              <div>
+                <label for="telefono" class="block text-xs font-semibold text-warm-900 mb-1">
+                  Teléfono / WhatsApp *
+                </label>
+                <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 0342 154-XXXXXX" class="w-full px-3.5 py-2.5 text-sm bg-white border border-warm-200 rounded-lg transition-colors">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="email" class="block text-xs font-semibold text-warm-900 mb-1">
+                  Correo Electrónico
+                </label>
+                <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" class="w-full px-3.5 py-2.5 text-sm bg-white border border-warm-200 rounded-lg transition-colors">
+              </div>
+
+              <div>
+                <label for="servicio" class="block text-xs font-semibold text-warm-900 mb-1">
+                  Servicio de Interés *
+                </label>
+                <select id="servicio" name="servicio" required class="w-full px-3.5 py-2.5 text-sm bg-white border border-warm-200 rounded-lg transition-colors">
+                  <option value="" disabled selected>Selecciona una modalidad</option>
+                  <option value="Cuidados en el hogar continuo">Cuidados en el hogar (diurno, nocturno o 24hs)</option>
+                  <option value="Cuidador temporal de casas / viaje">Cuidador temporal de casas / Viaje familiar</option>
+                  <option value="Acompañamiento en internación hospitalaria">Acompañamiento hospitalario</option>
+                  <option value="Salud y bienestar integral / Estimulación">Salud y bienestar / Estimulación cognitiva</option>
+                  <option value="Consulta general">Otra consulta</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="mensaje" class="block text-xs font-semibold text-warm-900 mb-1">
+                Detalles del familiar o consulta
+              </label>
+              <textarea id="mensaje" name="mensaje" rows="4" placeholder="Coméntanos brevemente sobre la edad, localidad o barrio en Santa Fe, horarios estimados o necesidades particulares del adulto mayor..." class="w-full px-3.5 py-2.5 text-sm bg-white border border-warm-200 rounded-lg transition-colors"></textarea>
+            </div>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center gap-3">
+              <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-lg text-xs font-bold uppercase tracking-wider text-white bg-coop-primary hover:bg-coop-dark transition-colors">
+                Enviar Solicitud
+              </button>
+              <button type="button" id="direct-wp-action" class="w-full sm:w-auto px-5 py-3 rounded-lg text-xs font-semibold text-emerald-900 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                <span>Consultar directo por WhatsApp</span>
+              </button>
+            </div>
+
+          </form>
+
+        </div>
+
+        <!-- Información Oficial y Ubicación -->
+        <div class="lg:col-span-5 space-y-6">
+          
+          <div class="bg-[#12385b] text-white p-6 sm:p-8 rounded-2xl">
+            <span class="text-xs uppercase tracking-wider text-sky-300 font-semibold block mb-1">Canales Institucionales</span>
+            <h3 class="text-lg font-serif font-bold text-white mb-6">Cooperativa de Trabajo Grupo Azul Ltda.</h3>
+
+            <div class="space-y-4 text-xs sm:text-sm">
+              <div class="flex items-start gap-3">
+                <i data-lucide="map-pin" class="w-4 h-4 text-sky-300 flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="text-slate-300 block text-[11px] uppercase">Dirección</span>
+                  <p class="font-medium text-white">Amenabar 3427, Santa Fe, Argentina</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <i data-lucide="phone" class="w-4 h-4 text-sky-300 flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="text-slate-300 block text-[11px] uppercase">Teléfono</span>
+                  <a href="tel:03425237007" class="text-base font-bold text-white hover:text-sky-200">
+                    0342 523-7007
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3">
+                <i data-lucide="mail" class="w-4 h-4 text-sky-300 flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="text-slate-300 block text-[11px] uppercase">Correo Electrónico</span>
+                  <a href="mailto:grupoazul.ucd@gmail.com" class="font-medium text-sky-200 hover:text-white break-all">
+                    grupoazul.ucd@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-3 pt-2 border-t border-white/10">
+                <i data-lucide="clock" class="w-4 h-4 text-sky-300 flex-shrink-0 mt-0.5"></i>
+                <div>
+                  <span class="text-slate-300 block text-[11px] uppercase">Atención</span>
+                  <p class="text-xs text-slate-200">Guardias de cuidados los 365 días del año.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Mapa real centrado en Amenabar 3427, Santa Fe -->
+          <div class="bg-white p-3 rounded-2xl border border-warm-200">
+            <div class="flex items-center justify-between px-2 pb-2 text-xs">
+              <span class="font-semibold text-warm-900">Ubicación en Santa Fe</span>
+              <a href="https://maps.google.com/?q=Amenabar+3427,+Santa+Fe,+Argentina" target="_blank" rel="noopener noreferrer" class="text-coop-primary hover:underline">
+                Abrir en Google Maps &rarr;
+              </a>
+            </div>
+            <div class="w-full h-44 rounded-xl overflow-hidden border border-warm-200">
+              <iframe 
+                title="Sede Cooperativa Grupo Azul" 
+                class="w-full h-full border-0" 
+                loading="lazy" 
+                src="https://maps.google.com/maps?q=Amenabar+3427,+Santa+Fe,+Argentina&t=&z=15&ie=UTF8&iwloc=&output=embed">
+              </iframe>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== PIE DE PÁGINA (FOOTER) ==================== -->
+  <footer class="bg-[#0c263e] text-slate-400 text-xs">
+    <div class="coop-line w-full"></div>
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+        
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <img src="assets/logo-emblem.png" alt="Grupo Azul" class="h-8 w-auto">
+            <span class="font-serif font-bold text-white text-base">GRUPO AZUL LTDA.</span>
+          </div>
+          <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
+            Cooperativa de cuidados del adulto mayor. Creemos en la salud integral, capacitamos a nuestros cuidadores y acompañamos a las familias de Santa Fe con vocación y respeto.
+          </p>
+        </div>
+
+        <div>
+          <span class="font-bold text-white uppercase tracking-wider block mb-3 text-[11px]">Navegación</span>
+          <ul class="space-y-1.5 text-xs text-slate-400">
+            <li><a href="#inicio" class="hover:text-white transition-colors">Inicio</a></li>
+            <li><a href="#quienes-somos" class="hover:text-white transition-colors">Quiénes Somos</a></li>
+            <li><a href="#pilares" class="hover:text-white transition-colors">Nuestros Pilares</a></li>
+            <li><a href="#servicios" class="hover:text-white transition-colors">Servicios</a></li>
+            <li><a href="#contacto" class="hover:text-white transition-colors">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <span class="font-bold text-white uppercase tracking-wider block mb-3 text-[11px]">Contacto Directo</span>
+          <p class="text-slate-400 text-xs">Amenabar 3427, Santa Fe, Argentina</p>
+          <p class="text-slate-400 text-xs mt-1">Tel: <a href="tel:03425237007" class="text-white hover:text-sky-300 font-semibold">0342 523-7007</a></p>
+          <p class="text-slate-400 text-xs mt-1">Email: <a href="mailto:grupoazul.ucd@gmail.com" class="text-slate-300 hover:text-white">grupoazul.ucd@gmail.com</a></p>
+        </div>
+
+      </div>
+
+      <div class="pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
+        <p>© 2026 Cooperativa de Trabajo Grupo Azul Ltda. Todos los derechos reservados.</p>
+        <p>Santa Fe, Argentina · Servicio de cuidados en el hogar y bienestar</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÓN FLOTANTE DE WHATSAPP ==================== -->
+  <a href="https://wa.me/5493425237007?text=Hola%20Cooperativa%20Grupo%20Azul,%20deseo%20hacer%20una%20consulta%20sobre%20el%20cuidado%20de%20un%20adulto%20mayor." target="_blank" rel="noopener noreferrer" class="whatsapp-floating" aria-label="Consultar por WhatsApp">
+    <i data-lucide="message-circle" class="w-5 h-5"></i>
+    <span>WhatsApp</span>
+  </a>
+
+  <!-- Inicialización de iconos Lucide -->
+  <script>
+    lucide.createIcons();
+  </script>
+
+  <!-- Script interactivo -->
+  <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,126 @@
+/* Estilos editoriales y humanos para Cooperativa de Trabajo Grupo Azul Ltda. */
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-primary: #12385b;        /* Azul institucional profundo */
+  --color-primary-light: #1d4e7d;
+  --color-primary-soft: #edf4fa;
+  --color-accent: #2e6653;         /* Verde salvia / confianza */
+  --color-warm-amber: #b86228;     /* Terracota cálido */
+  --color-bg-warm: #faf9f5;        /* Fondo cálido papel / marfil */
+  --color-bg-card: #ffffff;
+  --color-border: #e8e5dc;
+  --color-text-main: #232d36;      /* Texto oscuro carbón natural */
+  --color-text-muted: #566472;     /* Texto secundario legible */
+  --font-serif: 'Lora', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  color: var(--color-text-main);
+  background-color: var(--color-bg-warm);
+  line-height: 1.6;
+}
+
+/* Tipografía editorial */
+h1, h2, h3, .font-serif {
+  font-family: var(--font-serif);
+  letter-spacing: -0.015em;
+}
+
+/* Cinta de identidad cooperativa: sutil y elegante */
+.coop-line {
+  height: 3px;
+  background: linear-gradient(90deg, 
+    #e11d48 0%, 
+    #ea580c 18%, 
+    #ca8a04 36%, 
+    #16a34a 54%, 
+    #0284c7 72%, 
+    #2563eb 88%, 
+    #7c3aed 100%
+  );
+}
+
+/* Marcos y sombras naturales para fotos */
+.photo-frame {
+  position: relative;
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 0 12px 35px -8px rgba(18, 56, 91, 0.12), 0 4px 12px -2px rgba(0, 0, 0, 0.04);
+  border: 1px solid rgba(232, 229, 220, 0.9);
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Tarjetas institucionales cálidas */
+.clean-card {
+  background: #ffffff;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clean-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(18, 56, 91, 0.08);
+}
+
+/* Enfoque accesible en inputs */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(18, 56, 91, 0.12);
+}
+
+/* Botón flotante WhatsApp discreto y elegante */
+.whatsapp-floating {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background-color: #25D366;
+  color: #ffffff;
+  padding: 0.75rem 1.15rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  font-size: 0.875rem;
+  box-shadow: 0 6px 20px -2px rgba(37, 211, 102, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+}
+
+.whatsapp-floating:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -3px rgba(37, 211, 102, 0.55);
+}
+
+/* Acordeón FAQ limpio */
+details summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open] summary svg.chevron {
+  transform: rotate(180deg);
+}
+
+/* Navbar limpio */
+.site-nav {
+  background: rgba(255, 255, 255, 0.97);
+  border-bottom: 1px solid var(--color-border);
+  backdrop-filter: blur(8px);
+}
