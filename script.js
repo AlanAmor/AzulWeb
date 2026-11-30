@@ -89,7 +89,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 4. Smooth scroll for anchor links
+  // 4. Scroll to anchor links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       const targetId = this.getAttribute('href');
@@ -98,9 +98,24 @@ document.addEventListener('DOMContentLoaded', () => {
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
-        targetElement.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
+        const navHeight = navbar.getBoundingClientRect().height;
+        const availableHeight = Math.max(0, window.innerHeight - navHeight);
+        const section = targetElement.getBoundingClientRect();
+        const intro = targetElement.firstElementChild?.firstElementChild || targetElement;
+        let top = 0;
+
+        if (targetId !== '#inicio') {
+          if (section.height <= availableHeight) {
+            top = window.scrollY + section.top - navHeight - (availableHeight - section.height) / 2;
+          } else {
+            const spacing = Math.min(80, Math.max(16, availableHeight * 0.1));
+            top = window.scrollY + intro.getBoundingClientRect().top - navHeight - spacing;
+          }
+        }
+
+        window.scrollTo({
+          top,
+          behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
         });
       }
     });
